@@ -79,6 +79,7 @@ then add up sequentially, as the C# code does.
 |---|---|---|
 | `readonly record struct Vec3` | `#[derive(Clone, Copy, Debug, PartialEq)] struct` | `Copy` gives the same pass-by-value behaviour |
 | `operator +` | `impl Add for Vec3` | one trait per operator |
+| `a += b` | needs `impl AddAssign`, or write `a = a + b` | C# derives `+=` from `+`; Rust does not |
 | `sealed class` holding data | plain `struct` | owned by one variable, passed as `&T` |
 | `static class` with methods | module with functions | no wrapper type needed |
 | `ReadOnlySpan<T>` | `&[T]` | |

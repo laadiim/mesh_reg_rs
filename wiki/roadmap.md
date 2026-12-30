@@ -3,17 +3,17 @@
 The order follows the dependencies: each milestone uses only what is above it, and each ends with
 something you can check. Tick a box when its tests pass.
 
-**Now:** milestone 0.
+**Now:** milestone 1. Milestone 0 still needs a clean `cargo clippy` run.
 
 C# sizes are total lines including comments, to give a feel for the proportions. Paths are relative
 to `../mesh_registration/src/MeshRegistration.*`.
 
 ## 0. Empty project that builds
 
-- [ ] `cargo init --name meshreg` in the repository root
+- [x] `cargo init` in the repository root (the package is named `mesh_reg_rs`)
 - [x] `src/lib.rs` next to `src/main.rs`
 - [ ] `cargo test` and `cargo clippy --all-targets` pass
-- [ ] First commit
+- [x] First commit
 
 ## 1. Geometry and numerics (about 1500 lines)
 
