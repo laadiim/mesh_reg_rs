@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "additionalDirectories": ["../mesh_registration"],
+    "allow": ["Edit(/CLAUDE.md)", "Edit(/wiki/**)"],
+    "deny": [
+      "NotebookEdit",
+      "EnterWorktree",
+      "mcp__terminal__run_in_terminal",
+      "Bash(cargo *)",
+      "Bash(rustup *)",
+      "Bash(rustfmt *)",
+      "Bash(dotnet *)",
+      "Bash(rm *)",
+      "Bash(mv *)",
+      "Bash(cp *)",
+      "Bash(ln *)",
+      "Bash(touch *)",
+      "Bash(mkdir *)",
+      "Bash(rmdir *)",
+      "Bash(tee *)",
+      "Bash(truncate *)",
+      "Bash(chmod *)",
+      "Bash(sed -i *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git pull *)",
+      "Bash(git merge *)",
+      "Bash(git rebase *)",
+      "Bash(git checkout *)",
+      "Bash(git switch *)",
+      "Bash(git restore *)",
+      "Bash(git reset *)",
+      "Bash(git clean *)",
+      "Bash(git stash *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path' | { read -r f; p=$(realpath -m -- \"$f\"); case \"$p\" in \"$CLAUDE_PROJECT_DIR\"/CLAUDE.md|\"$CLAUDE_PROJECT_DIR\"/wiki/*.md) exit 0;; esac; echo 'Read-only: Claude may edit only CLAUDE.md and wiki/*.md' >&2; exit 2; }",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyWrite": ["~"]
+    }
+  }
+}

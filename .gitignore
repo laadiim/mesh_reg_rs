@@ -1,0 +1,17 @@
+# Build output, recreated by cargo. Cargo.lock is NOT ignored: a program should commit it, so that
+# every build uses the same dependency versions.
+/target
+
+# Meshes are large, and every command can recreate its output.
+/data
+/out
+
+# Personal Claude settings, not shared.
+.claude/settings.local.json
+
+
+# Added by cargo
+#
+# already existing elements were commented out
+
+#/target
